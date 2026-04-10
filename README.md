@@ -1,4 +1,4 @@
-# 🌌 Aether New Tab
+# 🌌 Opsis
 
 A beautiful, fully customizable new tab dashboard — built with React + Vite + TypeScript + TailwindCSS. Works in Chrome, Edge, and Firefox.
 
@@ -86,8 +86,8 @@ chmod +x build.sh
 ```
 
 This produces:
-- `dist-chrome/` + `aether-chrome.zip`
-- `dist-firefox/` + `aether-firefox.zip`
+- `dist-chrome/` + `opsis-chrome.zip`
+- `dist-firefox/` + `opsis-firefox.zip`
 
 ### Option B – Manual
 
@@ -123,7 +123,7 @@ cp public/manifest-firefox.json dist-firefox/manifest.json
 **Permanent (via `.zip`):**
 1. Go to `about:addons`
 2. Click the gear icon → **Install Add-on From File…**
-3. Select `aether-firefox.zip`
+3. Select `opsis-firefox.zip`
 
 > Firefox requires extensions to be signed for permanent installation outside of Developer Edition. Use the temporary method for local testing.
 
