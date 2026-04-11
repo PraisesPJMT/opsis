@@ -44,6 +44,16 @@ const SearchBar = ({ engines, activeEngineId, onEngineChange }: Props) => {
     };
   }, []);
 
+  if (!activeEngine) {
+    return (
+      <div className="glass rounded-2xl flex items-center px-4 py-3 opacity-50 cursor-not-allowed">
+        <span className="text-sm" style={{ color: "var(--on-surface-muted)" }}>
+          No search engines configured.
+        </span>
+      </div>
+    );
+  }
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!query.trim()) return;

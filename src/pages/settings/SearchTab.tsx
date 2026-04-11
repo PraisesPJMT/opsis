@@ -44,12 +44,13 @@ const SearchTab = ({ settings, onUpdate }: Props) => {
   };
 
   const removeEngine = (id: string) => {
+    if (settings.searchEngines.length <= 1) return;
     const engines = settings.searchEngines.filter((e) => e.id !== id);
     onUpdate({
       searchEngines: engines,
       searchEngineId:
         settings.searchEngineId === id
-          ? (engines[0]?.id ?? "google")
+          ? engines[0].id
           : settings.searchEngineId,
     });
   };
@@ -119,9 +120,10 @@ const SearchTab = ({ settings, onUpdate }: Props) => {
                 e.stopPropagation();
                 removeEngine(engine.id);
               }}
-              className="p-1 rounded-lg opacity-0 hover:opacity-100 transition-opacity group-hover:opacity-100"
+              disabled={settings.searchEngines.length <= 1}
+              className="p-1 rounded-lg opacity-0 hover:opacity-100 transition-opacity group-hover:opacity-100 disabled:pointer-events-none disabled:opacity-20"
               style={{ color: "var(--on-surface-muted)" }}
-              title="Remove"
+              title={settings.searchEngines.length <= 1 ? "Cannot remove the last engine" : "Remove"}
             >
               <Icon
                 icon="material-symbols:delete-outline"
