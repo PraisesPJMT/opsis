@@ -66,7 +66,7 @@ export type Settings = {
   quoteDuration: number; // seconds
   showDate: boolean;
   showBookmarks: boolean;
-  showAICharts: boolean;
+  showAIChats: boolean;
   dateStyle: DateStyle;
   dateSize: number; // pixels
 };

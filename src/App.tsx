@@ -47,7 +47,7 @@ export default function App() {
         {/* Top row */}
         <div className="flex items-start justify-between">
           {/* AI Chats – top left */}
-          {settings.showAICharts && (
+          {settings.showAIChats && (
             <div className="animate-slide-in-left">
               <AIChats chats={settings.aiChats} />
             </div>

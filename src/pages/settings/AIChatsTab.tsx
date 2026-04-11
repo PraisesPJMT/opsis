@@ -22,8 +22,8 @@ const AIChatsTab = ({ settings, onUpdate }: Props) => {
       <ToggleRow
         label="Show AI Chats"
         description="Display a AI chats on the new tab page."
-        checked={settings.showAICharts}
-        onChange={(v) => onUpdate({ showAICharts: v })}
+        checked={settings.showAIChats}
+        onChange={(v) => onUpdate({ showAIChats: v })}
       />
 
       <hr style={{ borderColor: "rgba(255,255,255,0.08)" }} />
@@ -39,7 +39,7 @@ const AIChatsTab = ({ settings, onUpdate }: Props) => {
               key={chat.id}
               chat={chat}
               onToggle={() => toggle(chat.id)}
-              disable={!settings.showAICharts}
+              disable={!settings.showAIChats}
             />
           ))}
         </div>

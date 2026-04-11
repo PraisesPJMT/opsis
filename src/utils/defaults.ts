@@ -112,7 +112,7 @@ export const DEFAULT_BOOKMARKS: Bookmark[] = [
   },
   {
     id: "gmail-meet",
-    title: "Google Drive",
+    title: "Google Meet",
     url: "https://meet.google.com",
     favicon: "logos:google-meet",
   },
@@ -235,7 +235,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showClock: true,
   showDate: true,
   showBookmarks: true,
-  showAICharts: true,
+  showAIChats: true,
   clockStyle: "digital",
   searchEngineId: "google",
   searchEngines: DEFAULT_SEARCH_ENGINES,
@@ -256,7 +256,14 @@ export function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_SETTINGS;
-    const parsed = JSON.parse(raw) as Partial<Settings>;
+    const parsed = JSON.parse(raw) as Partial<Settings> & {
+      showAICharts?: boolean;
+    };
+    // Backward-compat: migrate old `showAICharts` key to `showAIChats`
+    if (parsed.showAICharts !== undefined && parsed.showAIChats === undefined) {
+      parsed.showAIChats = parsed.showAICharts;
+    }
+    delete parsed.showAICharts;
     return { ...DEFAULT_SETTINGS, ...parsed };
   } catch {
     return DEFAULT_SETTINGS;
