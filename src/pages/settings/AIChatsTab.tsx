@@ -21,7 +21,7 @@ const AIChatsTab = ({ settings, onUpdate }: Props) => {
     <div className="space-y-6">
       <ToggleRow
         label="Show AI Chats"
-        description="Display a AI chats on the new tab page."
+        description="Display AI chat shortcuts on the new tab page."
         checked={settings.showAIChats}
         onChange={(v) => onUpdate({ showAIChats: v })}
       />
