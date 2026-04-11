@@ -43,14 +43,16 @@ const SearchTab = ({ settings, onUpdate }: Props) => {
     setError("");
   };
 
+  const isLastEngine = settings.searchEngines.length <= 1;
+
   const removeEngine = (id: string) => {
-    if (settings.searchEngines.length <= 1) return;
+    if (isLastEngine) return;
     const engines = settings.searchEngines.filter((e) => e.id !== id);
     onUpdate({
       searchEngines: engines,
       searchEngineId:
         settings.searchEngineId === id
-          ? engines[0].id
+          ? (engines[0]?.id ?? settings.searchEngineId)
           : settings.searchEngineId,
     });
   };
@@ -120,10 +122,10 @@ const SearchTab = ({ settings, onUpdate }: Props) => {
                 e.stopPropagation();
                 removeEngine(engine.id);
               }}
-              disabled={settings.searchEngines.length <= 1}
+              disabled={isLastEngine}
               className="p-1 rounded-lg opacity-0 hover:opacity-100 transition-opacity group-hover:opacity-100 disabled:pointer-events-none disabled:opacity-20"
               style={{ color: "var(--on-surface-muted)" }}
-              title={settings.searchEngines.length <= 1 ? "Cannot remove the last engine" : "Remove"}
+              title={isLastEngine ? "Cannot remove the last engine" : "Remove"}
             >
               <Icon
                 icon="material-symbols:delete-outline"
