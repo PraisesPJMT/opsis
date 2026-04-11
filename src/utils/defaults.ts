@@ -41,7 +41,7 @@ export const DEFAULT_SEARCH_ENGINES: SearchEngine[] = [
   {
     id: "wikipedia",
     name: "Wikipedia",
-    url: "https://github.com/search?q=",
+    url: "https://en.wikipedia.org/wiki/Special:Search?search=",
     icon: "flat-color-icons:wikipedia",
   },
 ];
