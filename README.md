@@ -28,7 +28,7 @@ All settings persist locally ⚡
 
 ![Opsis Light Mode](./src/assets/light_mode_preview.png)
 
-### Dark Mode Previe
+### Dark Mode Preview
 
 ![Opsis Dark Mode](./src/assets/dark_mode_preview.png)
 
