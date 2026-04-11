@@ -145,7 +145,6 @@ A builder focused on **clean UI, performance, and developer experience**.
 * 💻 GitHub: https://github.com/PraisesPJMT
 * 🌐 Portfolio: https://praisestula.com.ng/
 * 📧 Email: [dev.praises@gmail.com](mailto:dev.praises@gmail.com)
-* 📱 Phone: +234-808-585-2828
 * 🔗 LinkedIn: https://www.linkedin.com/in/praises-tula
 
 ---
