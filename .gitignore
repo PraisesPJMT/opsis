@@ -24,4 +24,6 @@ dist-ssr
 *.sln
 *.sw?
 
-
+opsis*
+opsis-chrome.zip
+opsis-firefox.zip
