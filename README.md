@@ -71,6 +71,17 @@ Outputs:
 
 ---
 
+## 📋 Browser Compatibility
+
+| Browser | Manifest | Status |
+|---|---|---|
+| Chrome 88+ | MV3 | ✅ Full support |
+| Edge 88+ | MV3 | ✅ Full support |
+| Firefox 109+ | MV2 | ✅ Full support |
+| Safari | MV3 | ⚠️ Untested (requires Xcode build step) |
+
+---
+
 ## 🧱 Tech Stack
 
 * React 19
