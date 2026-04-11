@@ -1,3 +1,4 @@
+import type { FormEvent } from "react";
 import type { SearchEngine } from "../../types";
 
 import { Icon } from "@iconify/react";
@@ -43,7 +44,7 @@ const SearchBar = ({ engines, activeEngineId, onEngineChange }: Props) => {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!query.trim()) return;
 

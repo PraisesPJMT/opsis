@@ -4,8 +4,12 @@ export const formatDate = ({ style, now }: { style: DateStyle; now: Date }) => {
   const d = now;
 
   switch (style) {
-    case "iso":
-      return d.toISOString().split("T")[0];
+    case "iso": {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
 
     case "full":
       return d.toLocaleDateString(undefined, {
@@ -67,6 +71,8 @@ export const getRelativeDate = ({ date, now }: { date: Date; now: Date }) => {
   if (days === 0) return "Today";
   if (days === 1) return "Yesterday";
   if (days < 7) return `${days} days ago`;
+  if (days === -1) return "Tomorrow";
+  if (days < 0) return `In ${Math.abs(days)} days`;
 
   return date.toLocaleDateString();
 };

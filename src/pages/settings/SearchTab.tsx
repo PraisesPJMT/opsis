@@ -18,15 +18,24 @@ const SearchTab = ({ settings, onUpdate }: Props) => {
       setError("Name and URL are required.");
       return;
     }
-    if (!newUrl.includes("?") && !newUrl.endsWith("=")) {
-      setError("URL should end with the query parameter (e.g. ?q=)");
+    if (!newUrl.trim().endsWith("=") && !newUrl.trim().endsWith("{query}")) {
+      setError(
+        'URL must end with the query parameter (e.g. https://example.com/search?q=) or a {query} placeholder.',
+      );
+      return;
+    }
+    let hostname: string;
+    try {
+      hostname = new URL(newUrl.trim()).hostname;
+    } catch {
+      setError("Please enter a valid URL (e.g. https://example.com/search?q=).");
       return;
     }
     const engine: SearchEngine = {
       id: Date.now().toString(),
       name: newName.trim(),
       url: newUrl.trim(),
-      icon: `https://www.google.com/s2/favicons?domain=${new URL(newUrl).hostname}`,
+      icon: `https://www.google.com/s2/favicons?domain=${hostname}`,
     };
     onUpdate({ searchEngines: [...settings.searchEngines, engine] });
     setNewName("");
@@ -56,7 +65,7 @@ const SearchTab = ({ settings, onUpdate }: Props) => {
         {settings.searchEngines.map((engine) => (
           <div
             key={engine.id}
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-150 cursor-pointer ${
+            className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-150 cursor-pointer ${
               settings.searchEngineId === engine.id
                 ? "ring-1"
                 : "glass-2 hover:bg-black/5 dark:hover:bg-white/5"

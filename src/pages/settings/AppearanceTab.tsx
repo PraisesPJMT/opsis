@@ -1,3 +1,4 @@
+import type { CSSProperties, ReactNode } from "react";
 import type { Settings, AccentColor, Theme } from "../../types";
 
 interface Props {
@@ -109,7 +110,7 @@ const AppearanceTab = ({ settings, onUpdate }: Props) => {
             {
               color: "var(--on-surface)",
               "--tw-ring-color": "var(--accent)",
-            } as React.CSSProperties
+            } as CSSProperties
           }
         />
         {settings.backgroundImage && (
@@ -138,7 +139,7 @@ const AppearanceTab = ({ settings, onUpdate }: Props) => {
 
 export default AppearanceTab;
 
-const Label = ({ children }: { children: React.ReactNode }) => {
+const Label = ({ children }: { children: ReactNode }) => {
   return (
     <p
       className="text-sm font-medium tracking-wide"
