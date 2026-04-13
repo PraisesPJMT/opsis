@@ -236,15 +236,15 @@ export const DEFAULT_SETTINGS: Settings = {
   showDate: true,
   showBookmarks: true,
   showAIChats: true,
-  clockStyle: "digital",
+  clockStyle: "analog",
   searchEngineId: "google",
   searchEngines: DEFAULT_SEARCH_ENGINES,
   aiChats: DEFAULT_AI_CHATS,
   bookmarks: DEFAULT_BOOKMARKS,
   showQuotes: true,
-  quoteDuration: 15,
+  quoteDuration: 30,
   dateStyle: "full",
-  dateSize: 14,
+  dateSize: 26,
 };
 
 const STORAGE_KEY = "opsis_settings";
